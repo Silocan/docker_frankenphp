@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM dunglas/frankenphp:1-php8.6
+FROM dunglas/frankenphp:1-php8.6-alpine
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -10,11 +10,9 @@ ENV COMPOSER_ALLOW_SUPERUSER=1 \
 
 # curl, pdo et xml sont déjà compilés dans l'image. install-php-extensions
 # installe les libs -dev et les retire tout seul.
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
     set -eux; \
-    apt-get update; \
-    apt-get install -y --no-install-recommends default-mysql-client; \
+    apk add --no-cache mariadb-client; \
     install-php-extensions \
         amqp \
         bcmath \
