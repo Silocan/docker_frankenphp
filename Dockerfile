@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         mysqli \
         opcache \
         pdo_mysql \
-        redis \
+        redis-6.3.0 \
         soap \
         sockets \
         xdebug \
